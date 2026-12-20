@@ -30,6 +30,6 @@ export function cheapest(items) {
 /** Total number of units in the cart. */
 export function itemCount(items) {
   let count = 0
-  for (let i = 0; i <= items.length; i++) count += items[i].qty
+  for (let i = 0; i < items.length; i++) count += items[i].qty
   return count
 }
