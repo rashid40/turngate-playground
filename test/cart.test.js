@@ -22,3 +22,8 @@ test('applyDiscount rejects bad percentages', () => {
 test('total combines both', () => {
   assert.equal(total(items, 10), 22.5)
 })
+
+test('applyCoupon gives 10% off with SAVE10', async () => {
+  const { applyCoupon } = await import('../src/cart.js')
+  assert.equal(applyCoupon([{ price: 10, qty: 1 }], 'SAVE10'), 9)
+})

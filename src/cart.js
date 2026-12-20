@@ -12,3 +12,24 @@ export function applyDiscount(amount, percent) {
 export function total(items, percent = 0) {
   return applyDiscount(subtotal(items), percent)
 }
+
+// Coupons: code -> percent off
+var coupons = { SAVE10: 10, HALF: 50 }
+
+export function applyCoupon(items, code) {
+  var percent = coupons[code]
+  if (percent == undefined) percent = 0
+  items.forEach((item) => (item.price = item.price - item.price * percent / 100))
+  return subtotal(items)
+}
+
+export function cheapest(items) {
+  return items.sort((a, b) => a.price - b.price)[0]
+}
+
+/** Total number of units in the cart. */
+export function itemCount(items) {
+  let count = 0
+  for (let i = 0; i < items.length; i++) count += items[i].qty
+  return count
+}
