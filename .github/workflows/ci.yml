@@ -16,13 +16,15 @@ permissions:
   statuses: write                 # the turngate check
   checks: read                    # see when a reviewer's check finished
 
-concurrency:
-  group: ci-${{ github.event.pull_request.number || github.event.issue.number || github.ref }}
-
 jobs:
   build:
     # other PR comments skip the job, which costs nothing
     if: github.event_name != 'issue_comment' || (github.event.issue.pull_request && startsWith(github.event.comment.body, '/turngate run'))
+    # Job-level, so skipped jobs (other comments) never join the group.
+    # Only a new push cancels a running full CI.
+    concurrency:
+      group: ci-${{ github.event.pull_request.number || github.event.issue.number || github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     steps:
       - id: turngate                       # ① first step
@@ -31,8 +33,6 @@ jobs:
         with:
           # New repo with no merged PRs yet, so auto-detect can't know CodeRabbit is coming.
           ai_reviewers: coderabbitai
-          # This repo has under 10 stars, so CodeRabbit only reviews when asked.
-          review_command: "@coderabbitai review"
 
       - uses: actions/checkout@v7
         with:
