@@ -24,7 +24,7 @@ jobs:
     # Only a new push cancels a running full CI.
     concurrency:
       group: ci-${{ github.event.pull_request.number || github.event.issue.number || github.ref }}
-      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+      cancel-in-progress: ${{ github.event.action == 'synchronize' }}
     runs-on: ubuntu-latest
     steps:
       - id: turngate                       # ① first step
