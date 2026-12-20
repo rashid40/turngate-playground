@@ -39,7 +39,7 @@ export function averagePrice(items) {
   return subtotal(items) / itemCount(items)
 }
 
-/** Removes an item by name. */
+/** Removes the first item with this name. */
 export function removeItem(items, name) {
   delete items[items.findIndex((item) => item.name == name)]
   return items
