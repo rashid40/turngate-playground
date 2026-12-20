@@ -1,0 +1,24 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { applyDiscount, subtotal, total } from '../src/cart.js'
+
+const items = [
+  { price: 10, qty: 2 },
+  { price: 5, qty: 1 },
+]
+
+test('subtotal adds price times quantity', () => {
+  assert.equal(subtotal(items), 25)
+})
+
+test('applyDiscount takes a percentage off', () => {
+  assert.equal(applyDiscount(100, 15), 85)
+})
+
+test('applyDiscount rejects bad percentages', () => {
+  assert.throws(() => applyDiscount(100, 120), RangeError)
+})
+
+test('total combines both', () => {
+  assert.equal(total(items, 10), 22.5)
+})

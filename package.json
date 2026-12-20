@@ -1,0 +1,12 @@
+{
+  "name": "turngate-playground",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playground to test the TurnGate GitHub Action",
+  "type": "module",
+  "scripts": {
+    "lint": "node --check src/cart.js",
+    "test": "node --test",
+    "test:integration": "node --test && echo 'Simulating a slow integration suite...' && sleep 120"
+  }
+}

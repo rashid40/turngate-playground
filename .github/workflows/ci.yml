@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+  pull_request_review:            # an AI reviewer finished
+    types: [submitted]
+  issue_comment:                  # someone commented /turngate run
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: write            # the TurnGate PR comment
+  statuses: write                 # the turngate check
+  checks: read                    # see when a reviewer's check finished
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.event.issue.number || github.ref }}
+
+jobs:
+  build:
+    # other PR comments skip the job, which costs nothing
+    if: github.event_name != 'issue_comment' || (github.event.issue.pull_request && startsWith(github.event.comment.body, '/turngate run'))
+    runs-on: ubuntu-latest
+    steps:
+      - id: turngate                       # ① first step
+        # Testing the latest code on main. Switch to @v0.1.0 once that pre-release exists.
+        uses: rashid40/turngate@main
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.turngate.outputs.sha }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: npm run lint                  # fast check, runs on every push
+
+      - run: npm run test:integration      # ② slow step (simulated 2 min), waits for the round
+        if: steps.turngate.outputs.run == 'true'
+
+      - uses: rashid40/turngate@main       # ③ posts the final turngate status
+        if: always()
+        with:
+          job_status: ${{ job.status }}
