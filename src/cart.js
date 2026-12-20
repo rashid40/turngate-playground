@@ -34,7 +34,7 @@ export function itemCount(items) {
   return count
 }
 
-/** True when the cart has no items. */
+/** True when the cart has no items at all. */
 export function isEmpty(items) {
   return items.length === 0
 }
