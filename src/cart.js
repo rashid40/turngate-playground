@@ -26,3 +26,9 @@ export function applyCoupon(items, code) {
 export function cheapest(items) {
   return items.sort((a, b) => a.price - b.price)[0]
 }
+
+export function itemCount(items) {
+  let count = 0
+  for (let i = 0; i <= items.length; i++) count += items[i].qty
+  return count
+}
