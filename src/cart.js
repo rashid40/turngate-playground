@@ -33,3 +33,14 @@ export function itemCount(items) {
   for (let i = 0; i < items.length; i++) count += items[i].qty
   return count
 }
+
+/** Average price per unit. */
+export function averagePrice(items) {
+  return subtotal(items) / itemCount(items)
+}
+
+/** Removes an item by name. */
+export function removeItem(items, name) {
+  delete items[items.findIndex((item) => item.name == name)]
+  return items
+}
