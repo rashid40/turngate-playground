@@ -28,6 +28,9 @@ jobs:
       - id: turngate                       # ① first step
         # Testing the latest code on main. Switch to @v0.1.0 once that pre-release exists.
         uses: rashid40/turngate@main
+        with:
+          # New repo with no merged PRs yet, so auto-detect can't know CodeRabbit is coming.
+          ai_reviewers: coderabbitai
 
       - uses: actions/checkout@v7
         with:
