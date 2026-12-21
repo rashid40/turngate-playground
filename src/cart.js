@@ -44,3 +44,9 @@ export function maxPrice(items) {
   if (items.length === 0) return 0
   return items.reduce((max, item) => Math.max(max, item.price), items[0].price)
 }
+
+/** Lowest unit price in the cart, or 0 when it is empty. */
+export function minPrice(items) {
+  if (items.length === 0) return 0
+  return items.reduce((min, item) => Math.min(min, item.price), items[0].price)
+}
