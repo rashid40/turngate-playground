@@ -33,3 +33,9 @@ test('isEmpty', async () => {
   assert.equal(isEmpty([]), true)
   assert.equal(isEmpty([{ name: 'a', price: 1, qty: 1 }]), false)
 })
+
+test('maxPrice returns the highest price, or 0 for an empty cart', async () => {
+  const { maxPrice } = await import('../src/cart.js')
+  assert.equal(maxPrice([{ price: 3, qty: 1 }, { price: 7, qty: 2 }]), 7)
+  assert.equal(maxPrice([]), 0)
+})
