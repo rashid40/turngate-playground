@@ -30,8 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - id: turngate                       # ① first step
-        # Testing the latest code on main. Switch to @v0.1.0 once that pre-release exists.
-        uses: rashid40/turngate@main
+        uses: rashid40/turngate@v1
         with:
           # New repo with no merged PRs yet, so auto-detect can't know CodeRabbit is coming.
           ai_reviewers: coderabbitai
@@ -49,7 +48,7 @@ jobs:
       - run: npm run test:integration      # ② slow step (simulated 2 min), waits for the round
         if: steps.turngate.outputs.run == 'true'
 
-      - uses: rashid40/turngate@main       # ③ posts the final turngate status
+      - uses: rashid40/turngate@v1       # ③ posts the final turngate status
         if: always()
         with:
           job_status: ${{ job.status }}
