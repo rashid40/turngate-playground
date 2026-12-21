@@ -38,3 +38,9 @@ export function itemCount(items) {
 export function isEmpty(items) {
   return items.length === 0
 }
+
+/** Highest unit price in the cart. Returns 0 for an empty cart. */
+export function maxPrice(items) {
+  if (items.length === 0) return 0
+  return items.reduce((max, item) => Math.max(max, item.price), items[0].price)
+}
