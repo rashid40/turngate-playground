@@ -27,3 +27,9 @@ test('applyCoupon gives 10% off with SAVE10', async () => {
   const { applyCoupon } = await import('../src/cart.js')
   assert.equal(applyCoupon([{ price: 10, qty: 1 }], 'SAVE10'), 9)
 })
+
+test('isEmpty', async () => {
+  const { isEmpty } = await import('../src/cart.js')
+  assert.equal(isEmpty([]), true)
+  assert.equal(isEmpty([{ name: 'a', price: 1, qty: 1 }]), false)
+})

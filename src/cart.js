@@ -33,3 +33,8 @@ export function itemCount(items) {
   for (let i = 0; i < items.length; i++) count += items[i].qty
   return count
 }
+
+/** True when the cart has no items at all. */
+export function isEmpty(items) {
+  return items.length === 0
+}
